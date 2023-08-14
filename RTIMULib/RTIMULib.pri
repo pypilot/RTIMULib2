@@ -57,6 +57,7 @@ HEADERS += $$PWD/RTIMULib.h \
     $$PWD/IMUDrivers/RTHumidityDefs.h \
     $$PWD/IMUDrivers/RTHumidityHTS221.h \
     $$PWD/IMUDrivers/RTHumidityHTU21D.h \
+    $$PWD/IMUDrivers/RTHumidityICM20948.h \
 
 SOURCES += $$PWD/RTMath.cpp \
     $$PWD/RTIMUHal.cpp \

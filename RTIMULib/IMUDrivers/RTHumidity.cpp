@@ -26,6 +26,7 @@
 
 #include "RTHumidityHTS221.h"
 #include "RTHumidityHTU21D.h"
+#include "RTHumidityICM20948.h"
 
 RTHumidity *RTHumidity::createHumidity(RTIMUSettings *settings)
 {
@@ -35,6 +36,9 @@ RTHumidity *RTHumidity::createHumidity(RTIMUSettings *settings)
 
     case RTHUMIDITY_TYPE_HTU21D:
         return new RTHumidityHTU21D(settings);
+
+    case RTHUMIDITY_TYPE_ICM20948:
+        return new RTHumidityICM20948(settings);
 
     case RTHUMIDITY_TYPE_AUTODISCOVER:
         if (settings->discoverHumidity(settings->m_humidityType, settings->m_I2CHumidityAddress)) {

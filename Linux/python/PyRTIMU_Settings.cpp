@@ -140,8 +140,10 @@ int Unpack_VEC3(const PyObject* val, RTVector3& dest)
 
 static PyGetSetDef RTIMU_Settings_getset[] = {
     RTIMU_PARAM_INT(IMUType, m_imuType),
+    RTIMU_PARAM_INT(HumidityType, m_humidityType),
     RTIMU_PARAM_INT(FusionType, m_fusionType),
     RTIMU_PARAM_INT(I2CAddress, m_I2CSlaveAddress),
+    RTIMU_PARAM_INT(HumidityI2CAddress, m_I2CHumidityAddress),
     RTIMU_PARAM_INT(I2CBus, m_I2CBus),
     RTIMU_PARAM_INT(CompassCalValid, m_compassCalValid),
     RTIMU_PARAM_VEC3(CompassCalMin, m_compassCalMin),

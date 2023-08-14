@@ -86,6 +86,7 @@ DEPS    = $(RTIMULIBPATH)/RTMath.h \
     $(RTIMULIBPATH)/IMUDrivers/RTHumidityDefs.h \
     $(RTIMULIBPATH)/IMUDrivers/RTHumidityHTS221.h \
     $(RTIMULIBPATH)/IMUDrivers/RTHumidityHTU21D.h \
+    $(RTIMULIBPATH)/IMUDrivers/RTHumidityICM20948.h \
 
 OBJECTS = objects/RTIMULibDrive11.o \
     objects/RTMath.o \
@@ -135,7 +136,7 @@ clean:
 $(OBJECTS_DIR)%.o : $(RTIMULIBPATH)/%.cpp $(DEPS)
 	@$(CHK_DIR_EXISTS) objects/ || $(MKDIR) objects/
 	$(CXX) -c -o $@ $< $(CFLAGS) $(INCPATH)
-	
+
 $(OBJECTS_DIR)%.o : $(RTIMULIBPATH)/IMUDrivers/%.cpp $(DEPS)
 	@$(CHK_DIR_EXISTS) objects/ || $(MKDIR) objects/
 	$(CXX) -c -o $@ $< $(CFLAGS) $(INCPATH)

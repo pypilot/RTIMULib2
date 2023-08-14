@@ -30,6 +30,7 @@
 #define RTHUMIDITY_TYPE_NULL            1                   // if no physical hardware
 #define RTHUMIDITY_TYPE_HTS221          2                   // HTS221
 #define RTHUMIDITY_TYPE_HTU21D          3                   // HTU21D
+#define RTHUMIDITY_TYPE_ICM20948        4                   // ICM20948
 
 //----------------------------------------------------------
 //
@@ -78,5 +79,21 @@
 #define HTU21D_WRITE_USER_REG   0xe6
 #define HTU21D_READ_USER_REG    0xe7
 #define HTU21D_CMD_SOFT_RESET   0xfe
+
+//  ICM20948 I2C Slave Addresses
+
+#define ICM20948_ADDRESS0               0x68
+#define ICM20948_ADDRESS1               0x69
+
+
+//  Register map
+
+#define ICM20948_TEMP_OUT_H    0x39
+#define ICM20948_TEMP_OUT_L    0x3A
+
+// Constants
+
+#define ICM20948_ROOM_TEMP_OFFSET   0
+#define ICM20948_TEMP_SENSITIVITY   333.87
 
 #endif // _RTHUMIDITYDEFS_H

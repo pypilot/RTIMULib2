@@ -43,6 +43,7 @@
 
 #include "IMUDrivers/RTHumidityHTS221.h"
 #include "IMUDrivers/RTHumidityHTU21D.h"
+#include "IMUDrivers/RTHumidityICM20948.h"
 
 #define RATE_TIMER_INTERVAL 2
 
@@ -549,6 +550,20 @@ bool RTIMUSettings::discoverHumidity(int& humidityType, unsigned char& humidityA
             return true;
         }
 
+        if (Detect_ICM20948(ICM20948_ADDRESS0)) {
+            humidityType = RTHUMIDITY_TYPE_ICM20948;
+            humidityAddress = ICM20948_ADDRESS0;
+            HAL_INFO("Detected ICM20948 at standard address\n");
+            return true;
+        }
+
+        if (Detect_ICM20948(ICM20948_ADDRESS1)) {
+            humidityType = RTHUMIDITY_TYPE_ICM20948;
+            humidityAddress = ICM20948_ADDRESS1;
+            HAL_INFO("Detected ICM20948 at option address\n");
+            return true;
+        }
+
     }
     HAL_ERROR("No humidity sensor detected\n");
     return false;
@@ -705,7 +720,7 @@ void RTIMUSettings::setDefaults()
 
     m_LSM9DS1CompassSampleRate = LSM9DS1_COMPASS_SAMPLERATE_20;
     m_LSM9DS1CompassFsr = LSM9DS1_COMPASS_FSR_4;
- 
+
     // BMX055 defaults
 
     m_BMX055GyroSampleRate = BMX055_GYRO_SAMPLERATE_100_32;
@@ -2048,7 +2063,7 @@ bool RTIMUSettings::Detect_ICM20948(uint8_t slaveAddress)
     uint8_t bank;
     if (!HALRead(slaveAddress, ICM20948_REG_BANK_SEL, 1, &bank, ""))
         return false;
-        
+
     if(bank != ICM20948_BANK0) {
         // wrong bank..   We have to write the bank 0 here, so far I don't know any
         // alternate devices which use 0x7f address for anything meaningful, but if
