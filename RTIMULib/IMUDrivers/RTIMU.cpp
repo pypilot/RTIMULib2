@@ -484,5 +484,11 @@ void RTIMU::setExtIMUData(RTFLOAT gx, RTFLOAT gy, RTFLOAT gz, RTFLOAT ax, RTFLOA
      m_imuData.compass.setY(my);
      m_imuData.compass.setZ(mz);
      m_imuData.timestamp = timestamp;
+     // injected data always provides all three sensors; mirror the validity flags
+     // that the hardware drivers set in IMUInit(), otherwise the fusion refuses to
+     // apply compass correction to the injected samples
+     m_imuData.gyroValid = true;
+     m_imuData.accelValid = true;
+     m_imuData.compassValid = true;
      updateFusion();
 }
