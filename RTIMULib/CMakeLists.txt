@@ -102,3 +102,11 @@ IF(UNIX)
     INSTALL(DIRECTORY . DESTINATION include FILES_MATCHING PATTERN "*.h")
 ENDIF(UNIX)
 
+OPTION(BUILD_TESTING "Build the fusion replay test" OFF)
+IF(UNIX AND BUILD_TESTING)
+    ADD_EXECUTABLE(FusionReplay tests/FusionReplay.cpp)
+    SET_PROPERTY(TARGET FusionReplay PROPERTY CXX_STANDARD 11)
+    TARGET_LINK_LIBRARIES(FusionReplay RTIMULib)
+    ADD_TEST(NAME FusionReplay COMMAND FusionReplay
+        "${CMAKE_CURRENT_SOURCE_DIR}/../Linux/python/tests/example_data.csv")
+ENDIF()

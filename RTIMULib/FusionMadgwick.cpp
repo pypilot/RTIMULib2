@@ -72,8 +72,7 @@ void FusionMadgwick::newIMUData(RTIMU_DATA& data, const RTIMUSettings *settings)
 
         m_firstTime = false;
     } else {
-        RTFLOAT timeDelta = (RTFLOAT)(data.timestamp - m_lastFusionTime) / (RTFLOAT)1000000;
-        m_lastFusionTime = data.timestamp;
+        RTFLOAT timeDelta = fusionTimeDelta(data.timestamp);
         if (timeDelta <= 0)
             return;
 
@@ -119,6 +118,8 @@ void FusionMadgwick::newIMUData(RTIMU_DATA& data, const RTIMUSettings *settings)
 //=====================================================================================================
 
 #include <math.h>
+#include <stdint.h>
+#include <string.h>
 
 
 //---------------------------------------------------------------------------------------------------
@@ -308,9 +309,10 @@ void FusionMadgwick::MadgwickAHRSupdateIMU(float gx, float gy, float gz, float a
 static float invSqrt(float x) {
 	float halfx = 0.5f * x;
 	float y = x;
-	long i = *(long*)&y;
+	uint32_t i;
+	memcpy(&i, &y, sizeof(i));
 	i = 0x5f3759df - (i>>1);
-	y = *(float*)&i;
+	memcpy(&y, &i, sizeof(y));
 	y = y * (1.5f - (halfx * y * y));
 	return y;
 }

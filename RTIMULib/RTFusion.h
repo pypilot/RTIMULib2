@@ -77,6 +77,7 @@ public:
     void calculatePose(const RTVector3& accel, const RTVector3& mag, float magDeclination); // generates pose from accels and mag
     
 protected:
+    RTFLOAT fusionTimeDelta(uint64_t timestamp);
 
     RTFLOAT m_slerpPower;                                   // a value 0 to 1 that controls measured
 

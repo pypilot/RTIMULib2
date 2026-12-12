@@ -53,6 +53,17 @@ RTFusion::~RTFusion()
 {
 }
 
+RTFLOAT RTFusion::fusionTimeDelta(uint64_t timestamp)
+{
+    // Rebase even on a clock correction so the next sample has a normal interval.
+    const uint64_t previous = m_lastFusionTime;
+    m_lastFusionTime = timestamp;
+    if (timestamp <= previous || timestamp - previous > 1000000)
+        return 0;
+
+    return (RTFLOAT)(timestamp - previous) / (RTFLOAT)1000000;
+}
+
 void RTFusion::calculatePose(const RTVector3& accel, const RTVector3& mag, float magDeclination)
 {
     RTQuaternion m;
